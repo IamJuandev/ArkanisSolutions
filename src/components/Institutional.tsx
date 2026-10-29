@@ -14,8 +14,8 @@ const principles = [
     description: 'Cada empresa tiene procesos, personas y necesidades diferentes.',
   },
   {
-    title: 'Cercanía regional',
-    description: 'Conocemos el contexto y los desafíos de las empresas del Eje Cafetero.',
+    title: 'Cercanía real',
+    description: 'Trabajamos desde Armenia, Quindío, con empresas de toda Colombia y del exterior, en persona o a distancia.',
   },
   {
     title: 'Crecimiento sostenible',
@@ -57,7 +57,7 @@ export default function Institutional() {
               Tecnología cercana para empresas que quieren avanzar.
             </h2>
             <p className="mt-8 max-w-3xl text-base leading-8 text-brand-mist sm:text-lg">
-              Arkanis Solutions acompaña a pequeñas y medianas empresas de Armenia, Quindío y el Eje Cafetero en
+              Arkanis Solutions acompaña a pequeñas y medianas empresas de toda Colombia y del exterior, desde Armenia, Quindío, en
               la modernización de sus negocios. Diseñamos experiencias web, automatizamos procesos y orientamos
               decisiones tecnológicas con sistemas adaptados a la realidad de cada empresa.
             </p>
@@ -76,7 +76,7 @@ export default function Institutional() {
               Misión
             </h3>
             <p className="mt-6 max-w-3xl text-base leading-8 text-brand-sand/80 sm:text-lg">
-              Ayudar a las pequeñas y medianas empresas, principalmente del Eje Cafetero, a construir una
+              Ayudar a las pequeñas y medianas empresas de Colombia y del exterior a construir una
               infraestructura digital moderna mediante diseño web a medida, automatización y consultoría tecnológica.
               Buscamos que puedan mejorar su operación, competir con mayor solidez y avanzar sin quedarse atrás frente
               al cambio tecnológico.
@@ -94,7 +94,7 @@ export default function Institutional() {
               Visión 2030
             </h3>
             <p className="mt-6 text-sm leading-7 text-brand-mist sm:text-base">
-              Ser una empresa referente en el Eje Cafetero en automatización de procesos, diseño web a medida y
+              Ser una empresa referente en Colombia en automatización de procesos, diseño web a medida y
               consultoría tecnológica; reconocida por acercar tecnología útil a las pymes y convertir sus desafíos
               operativos en sistemas claros, sostenibles y preparados para crecer.
             </p>

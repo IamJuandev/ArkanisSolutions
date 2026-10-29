@@ -56,7 +56,7 @@ export default function KomioProduct() {
           <section className="ak-cover" aria-labelledby="komio-title">
             <div className="ak-cover-grid">
               <div className="ak-cover-copy">
-                <h1 id="komio-title">Komio: software para restaurantes en Armenia y el Eje Cafetero</h1>
+                <h1 id="komio-title">Komio: software para restaurantes en Colombia</h1>
                 <p className="ak-bajada">
                   Comandas desde el celular, mapa de mesas, caja, inventario y facturación electrónica en un solo sistema, configurado
                   para cómo trabaja tu restaurante.

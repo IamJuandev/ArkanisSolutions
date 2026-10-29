@@ -8,7 +8,7 @@ export function HomeProjects() {
     <section className="ak-section ak-light" id="proyectos">
       <div className="ak-wrap">
         <div className="ak-head">
-          <h2>Software para restaurantes y desarrollo web en el Eje Cafetero, funcionando hoy</h2>
+          <h2>Software para restaurantes y desarrollo web en Colombia, funcionando hoy</h2>
           <p>No te mostramos promesas: estos dos proyectos están en uso y los podés recorrer ahora mismo.</p>
         </div>
 
@@ -187,7 +187,7 @@ export function HomeProcess() {
     <section className="ak-section ak-light" id="como-trabajamos">
       <div className="ak-wrap">
         <div className="ak-head">
-          <h2>Cómo creamos tu software a la medida en el Quindío</h2>
+          <h2>Cómo creamos tu software a la medida</h2>
           <p>Empezamos por una tarea, no por un sistema enorme. Cada fase termina con algo que podés usar.</p>
         </div>
         <ol className="ak-route">
@@ -219,8 +219,8 @@ export function HomeSolutions() {
     <section className="ak-section" id="soluciones">
       <div className="ak-wrap">
         <div className="ak-head">
-          <h2>Desarrollo web y software en el Eje Cafetero</h2>
-          <p>Todo lo que construimos parte de cómo opera tu negocio en Armenia, Pereira o Manizales.</p>
+          <h2>Desarrollo web y software a la medida en Colombia</h2>
+          <p>Todo lo que construimos parte de cómo opera tu negocio, estés en Armenia, en cualquier ciudad de Colombia o fuera del país.</p>
         </div>
         <nav className="ak-index" aria-label="Soluciones">
           {solutions.map((item) => (
@@ -250,6 +250,10 @@ export const homeFaq = [
     answer: 'Sí. Podés entrar a la demo de Komio y recorrer Directorio Terrario, que está en uso.',
   },
   {
+    question: '¿Trabajan solo en Armenia?',
+    answer: 'No. Nuestra base está en Armenia, Quindío, pero trabajamos con negocios de toda Colombia y del exterior, a distancia o en persona cuando el proyecto lo necesita.',
+  },
+  {
     question: '¿Trabajan solo con restaurantes?',
     answer: 'No. Komio es para restaurantes, pero trabajamos con turismo y hospedaje, comercio, servicios y profesionales independientes.',
   },
@@ -261,7 +265,7 @@ export function HomeFaq() {
       <div className="ak-wrap">
         <div className="ak-head">
           <h2>Preguntas frecuentes sobre software e IA para tu negocio</h2>
-          <p>Somos un equipo local de Armenia, Quindío. Esto es lo que más nos preguntan antes de empezar.</p>
+          <p>Trabajamos desde Armenia, Quindío, para toda Colombia y el exterior. Esto es lo que más nos preguntan antes de empezar.</p>
         </div>
         <div className="ak-faq">
           {homeFaq.map((item) => (

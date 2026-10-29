@@ -1,6 +1,6 @@
 ---
 name: Arkanis Solutions
-description: Custom software, websites and process automation for small businesses in the Eje Cafetero, presented as a commercial-proposal cover.
+description: Custom software, websites and process automation for small businesses in Colombia and abroad, presented as a commercial-proposal cover.
 colors:
   azul-noche: "#061a2e"
   noche-raised: "#0a2440"

@@ -8,19 +8,19 @@ web
 
 ## Users
 
-Owners and managers of small and medium businesses (1 to 50 people) in the Eje Cafetero: Armenia, Quindío, Pereira and Manizales. Restaurants, tourism and lodging, retail, services and independent professionals. They run their operation on Excel, WhatsApp and manual steps, and they look for a website, custom software or process automation when that stops scaling. Confirmed by the owner on 2026-10-15.
+Owners and managers of small and medium businesses (1 to 50 people) anywhere in Colombia and abroad (the United States is a target market), served from a base in Armenia, Quindío. Restaurants, tourism and lodging, retail, services and independent professionals. They run their operation on Excel, WhatsApp and manual steps, and they look for a website, custom software or process automation when that stops scaling. Confirmed by the owner on 2026-10-15.
 
 ## Product Purpose
 
-Arkanis Solutions is a technology company that designs websites, builds custom software ("software a la medida") and automates business processes. arkanis.site exists to win local searches ("desarrollo web Armenia", "software a la medida", "automatización de procesos con IA") and turn visitors into requests for a technology diagnosis (`/contacto`). Success is a qualified diagnosis request from a local business.
+Arkanis Solutions is a technology company that designs websites, builds custom software ("software a la medida") and automates business processes. arkanis.site exists to win local searches ("desarrollo web Armenia", "software a la medida", "automatización de procesos con IA") and turn visitors into requests for a technology diagnosis (`/contacto`). Success is a qualified diagnosis request from a small business in Colombia or abroad.
 
 ## Positioning
 
-A local team in Armenia, Quindío that builds software fitted to how each business actually operates, instead of forcing generic tools, and ships real products it runs in production (Komio, Directorio Terrario).
+A team based in Armenia, Quindío, serving all of Colombia and international clients, that builds software fitted to how each business actually operates, instead of forcing generic tools, and ships real products it runs in production (Komio, Directorio Terrario).
 
 ## Operating Context
 
-- Service-area business with no public office; serves clients in person across the Eje Cafetero and remotely.
+- Service-area business with no public office, based in Armenia, Quindío; serves clients in person in Armenia and remotely across Colombia and internationally (owner, 2026-10-28: "lo puedo hacer para cualquier parte del país y hasta internacional").
 - Contact: contacto@arkanis.site, phone 313 875 1753. Google Business Profile created 2026-10-15, verification pending.
 - Leads arrive through the contact form (`POST /api/contact`, forwarded to n8n).
 
@@ -48,6 +48,6 @@ A local team in Armenia, Quindío that builds software fitted to how each busine
 ## Product Principles
 
 1. Honest claims: only describe services and results Arkanis can show.
-2. Local first: speak to Eje Cafetero businesses by name and context.
+2. Rooted, not limited: name the Armenia, Quindío base for trust and local SEO, and make clear the service reaches all of Colombia and abroad.
 3. Real proof over promises: lead with working products and live links.
 4. Every page leads to the diagnosis request.

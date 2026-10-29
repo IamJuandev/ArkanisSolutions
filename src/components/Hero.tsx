@@ -132,7 +132,7 @@ export default function Hero() {
           <div className="ak-cell">
             <span className="ak-label">Base</span>
             <strong>Armenia, Quindío</strong>
-            <p>Eje Cafetero · presencial y remoto</p>
+            <p>Toda Colombia y el exterior</p>
           </div>
           <div className="ak-cell">
             <span className="ak-label">Para</span>
