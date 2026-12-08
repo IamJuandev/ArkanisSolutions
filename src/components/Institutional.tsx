@@ -15,7 +15,7 @@ const principles = [
   },
   {
     title: 'Cercanía real',
-    description: 'Trabajamos desde Armenia, Quindío, con empresas de toda Colombia y del exterior, en persona o a distancia.',
+    description: 'Trabajamos con empresas de toda Colombia y del exterior, en persona o a distancia.',
   },
   {
     title: 'Crecimiento sostenible',
@@ -57,7 +57,7 @@ export default function Institutional() {
               Tecnología cercana para empresas que quieren avanzar.
             </h2>
             <p className="mt-8 max-w-3xl text-base leading-8 text-brand-mist sm:text-lg">
-              Arkanis Solutions acompaña a pequeñas y medianas empresas de toda Colombia y del exterior, desde Armenia, Quindío, en
+              Arkanis Solutions acompaña a pequeñas y medianas empresas de toda Colombia y del exterior, en
               la modernización de sus negocios. Diseñamos experiencias web, automatizamos procesos y orientamos
               decisiones tecnológicas con sistemas adaptados a la realidad de cada empresa.
             </p>

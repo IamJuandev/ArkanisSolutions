@@ -44,9 +44,9 @@ const FIELD_LIMITS = {
 
 const ROUTE_SEO = {
   '/': {
-    heading: 'Desarrollo de software a la medida e integración de IA para pequeños negocios en Armenia',
-    title: 'Software a la medida e integración de IA en Armenia | Arkanis Solutions',
-    description: 'Software a la medida, automatización con IA y desarrollo web para pequeños negocios de Colombia y el exterior, desde Armenia, Quindío. Mirá Komio y Directorio Terrario funcionando y pedí tu diagnóstico gratis.',
+    heading: 'Desarrollo de software a la medida e integración de IA para pequeños negocios en Colombia',
+    title: 'Software a la medida e integración de IA en Colombia | Arkanis Solutions',
+    description: 'Software a la medida, automatización con IA y desarrollo web para pequeños negocios de Colombia y el exterior. Mirá Komio y Directorio Terrario funcionando y pedí tu diagnóstico gratis.',
     canonical: `${SITE_URL}/`,
     image: `${SITE_URL}/og-image.jpg`,
     imageAlt: 'Arkanis Solutions transforma operaciones empresariales con tecnología.',
@@ -60,7 +60,7 @@ const ROUTE_SEO = {
   },
   '/que-hacemos': {
     title: 'Desarrollo web, software y automatización | Arkanis Solutions',
-    description: 'Desarrollo web, software a la medida, automatización de procesos y consultoría tecnológica para empresas de toda Colombia, desde Armenia, Quindío.',
+    description: 'Desarrollo web, software a la medida, automatización de procesos y consultoría tecnológica para empresas de toda Colombia y el exterior.',
     canonical: `${SITE_URL}/que-hacemos`,
     image: `${SITE_URL}/og-image.jpg`,
     imageAlt: 'Servicios digitales y de automatización de Arkanis Solutions.',
@@ -108,7 +108,7 @@ const ROUTE_SEO = {
     imageAlt: 'Directorio Terrario muestra lugares útiles para huéspedes desde una experiencia móvil.',
   },
   '/productos/sistema-gestion-restaurantes': {
-    title: 'Komio: software para restaurantes en Armenia | Arkanis Solutions',
+    title: 'Komio: software para restaurantes en Colombia | Arkanis Solutions',
     description: 'Komio, el sistema de gestión para restaurantes de Arkanis: comandas, mesas, caja, inventario y facturación electrónica DIAN. Probá la demo.',
     canonical: `${SITE_URL}/productos/sistema-gestion-restaurantes`,
     image: `${SITE_URL}/capturas_komio/salon-escritorio.webp`,
@@ -389,6 +389,13 @@ if (process.env.NODE_ENV === 'production') {
   }
 
   app.use(express.static(distPath, { index: false }))
+  // Renamed routes: keep old URLs (and their search ranking) pointing at the new ones.
+  const MOVED_ROUTES = { '/desarrollo-web-armenia': '/desarrollo-web-colombia' }
+  app.get(Object.keys(MOVED_ROUTES).flatMap((path) => [path, `${path}/`]), (req, res) => {
+    const queryIndex = req.originalUrl.indexOf('?')
+    const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : ''
+    res.redirect(301, `${MOVED_ROUTES[req.path.replace(/\/+$/, '')]}${query}`)
+  })
   app.get(Object.keys(ROUTE_SEO), (req, res) => {
     const routePath = req.path.replace(/\/+$/, '') || '/'
 

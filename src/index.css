@@ -518,7 +518,7 @@ textarea:focus-visible {
   .project-row > :nth-child(3) { grid-column: 1 / -1; }
 }
 
-/* Route landing (/desarrollo-web-armenia, /automatizacion-de-procesos)
+/* Route landing (/desarrollo-web-colombia, /automatizacion-de-procesos)
    The rail is the page's spine: it sticks under the navbar while the stages
    scroll past and lights the stage currently in view. */
 .route-hero { padding-bottom: clamp(3rem, 6vw, 4.5rem); }

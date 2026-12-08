@@ -55,7 +55,7 @@ export function Layout({ preview, children, showLegalFooter = false }: LayoutPro
                 {CONTACT_EMAIL}
               </Link>
             </Text>
-            <Text style={footerMuted}>Armenia, Quindío · Colombia</Text>
+            <Text style={footerMuted}>Colombia</Text>
 
             {showLegalFooter ? (
               <>

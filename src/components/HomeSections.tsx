@@ -210,7 +210,7 @@ const solutions = [
   { href: '/que-hacemos', title: 'Software a la medida', text: 'Sistemas que siguen tu forma de trabajar, no al revés.' },
   { href: '/que-hacemos', title: 'Integración de IA', text: 'Asistentes y lectura de documentos donde de verdad ahorran tiempo.' },
   { href: '/automatizacion-de-procesos', title: 'Automatización de procesos', text: 'Pedidos, avisos y reportes que se hacen solos.' },
-  { href: '/desarrollo-web-armenia', title: 'Páginas web y landing pages', text: 'Sitios rápidos para que te encuentren en Google.' },
+  { href: '/desarrollo-web-colombia', title: 'Páginas web y landing pages', text: 'Sitios rápidos para que te encuentren en Google.' },
   { href: '/productos/sistema-gestion-restaurantes', title: 'Software para restaurantes', text: 'Komio, adaptado a tu carta, tus mesas y tu caja.' },
 ];
 
@@ -220,7 +220,7 @@ export function HomeSolutions() {
       <div className="ak-wrap">
         <div className="ak-head">
           <h2>Desarrollo web y software a la medida en Colombia</h2>
-          <p>Todo lo que construimos parte de cómo opera tu negocio, estés en Armenia, en cualquier ciudad de Colombia o fuera del país.</p>
+          <p>Todo lo que construimos parte de cómo opera tu negocio, estés en cualquier ciudad de Colombia o fuera del país.</p>
         </div>
         <nav className="ak-index" aria-label="Soluciones">
           {solutions.map((item) => (
@@ -238,7 +238,7 @@ export function HomeSolutions() {
 
 export const homeFaq = [
   {
-    question: '¿Cuánto cuesta un software a la medida en Armenia?',
+    question: '¿Cuánto cuesta un software a la medida en Colombia?',
     answer: 'Depende de qué haya que resolver. Por eso empezamos con un diagnóstico gratis y te damos una propuesta concreta antes de que decidas nada.',
   },
   {
@@ -250,8 +250,8 @@ export const homeFaq = [
     answer: 'Sí. Podés entrar a la demo de Komio y recorrer Directorio Terrario, que está en uso.',
   },
   {
-    question: '¿Trabajan solo en Armenia?',
-    answer: 'No. Nuestra base está en Armenia, Quindío, pero trabajamos con negocios de toda Colombia y del exterior, a distancia o en persona cuando el proyecto lo necesita.',
+    question: '¿Trabajan a distancia?',
+    answer: 'Sí. Trabajamos con negocios de toda Colombia y del exterior, a distancia o en persona cuando el proyecto lo necesita.',
   },
   {
     question: '¿Trabajan solo con restaurantes?',
@@ -265,7 +265,7 @@ export function HomeFaq() {
       <div className="ak-wrap">
         <div className="ak-head">
           <h2>Preguntas frecuentes sobre software e IA para tu negocio</h2>
-          <p>Trabajamos desde Armenia, Quindío, para toda Colombia y el exterior. Esto es lo que más nos preguntan antes de empezar.</p>
+          <p>Trabajamos para toda Colombia y el exterior. Esto es lo que más nos preguntan antes de empezar.</p>
         </div>
         <div className="ak-faq">
           {homeFaq.map((item) => (

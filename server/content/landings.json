@@ -1,11 +1,11 @@
 [
   {
-    "path": "/desarrollo-web-armenia",
-    "title": "Desarrollo web en Armenia y software a la medida | Arkanis",
-    "description": "Desarrollo web en Armenia, Quindío: diseño de páginas web, landing pages y software a la medida para empresas de toda Colombia. Pedí tu diagnóstico.",
-    "heading": "Desarrollo web y software a la medida en Armenia",
-    "lead": "En Arkanis Solutions hacemos desarrollo web en Armenia y software a la medida. Partimos de cómo trabaja tu negocio hoy para definir qué construir primero, qué puede esperar y cómo darle continuidad.",
-    "areaLine": "Desde Armenia, Quindío, atendemos toda Colombia y el exterior, en persona y a distancia.",
+    "path": "/desarrollo-web-colombia",
+    "title": "Desarrollo web en Colombia y software a la medida | Arkanis",
+    "description": "Desarrollo web en Colombia: diseño de páginas web, landing pages y software a la medida para empresas de toda Colombia. Pedí tu diagnóstico.",
+    "heading": "Desarrollo web y software a la medida en Colombia",
+    "lead": "En Arkanis Solutions hacemos desarrollo web en Colombia y software a la medida. Partimos de cómo trabaja tu negocio hoy para definir qué construir primero, qué puede esperar y cómo darle continuidad.",
+    "areaLine": "Atendemos toda Colombia y el exterior, en persona y a distancia.",
     "stagesTitle": "La ruta de un proyecto, de la primera conversación a la evolución",
     "stages": [
       {
@@ -115,8 +115,8 @@
         "answer": "Depende del alcance, de las integraciones y del contenido disponible. Una landing suele requerir menos trabajo que un sistema con varios procesos; después del diagnóstico definimos las etapas y los tiempos de tu proyecto."
       },
       {
-        "question": "¿Podemos reunirnos en Armenia o trabajar a distancia?",
-        "answer": "Nuestra base está en Armenia, Quindío. Atendemos en persona en Armenia y a distancia en toda Colombia y el exterior. Coordinamos los encuentros según las necesidades del proyecto; no tenemos oficina de atención al público."
+        "question": "¿Podemos reunirnos en persona o trabajar a distancia?",
+        "answer": "Atendemos a distancia en toda Colombia y el exterior, y en persona cuando el proyecto lo necesita. Coordinamos los encuentros según las necesidades del proyecto; no tenemos oficina de atención al público."
       },
       {
         "question": "¿Quién queda como dueño del código?",
@@ -139,11 +139,11 @@
   },
   {
     "path": "/automatizacion-de-procesos",
-    "title": "Automatización de procesos en Armenia | Arkanis Solutions",
-    "description": "Automatización de procesos e integración de plataformas para empresas de toda Colombia, desde Armenia. Automatización con IA próximamente. Pedí tu diagnóstico.",
+    "title": "Automatización de procesos en Colombia | Arkanis Solutions",
+    "description": "Automatización de procesos e integración de plataformas para empresas de toda Colombia y el exterior. Automatización con IA próximamente. Pedí tu diagnóstico.",
     "heading": "Automatización de procesos para empresas en Colombia",
     "lead": "Conectamos tus herramientas y convertimos tareas repetitivas en flujos claros. En Arkanis Solutions automatizamos la operación de tu negocio con reglas e integraciones a la medida, y preparamos el terreno para la automatización con IA.",
-    "areaLine": "Desde Armenia, Quindío, atendemos toda Colombia y el exterior, en persona y a distancia.",
+    "areaLine": "Atendemos toda Colombia y el exterior, en persona y a distancia.",
     "stagesTitle": "Cómo automatizamos un proceso, paso a paso",
     "stages": [
       {
@@ -151,7 +151,7 @@
         "number": "01",
         "name": "Conversación",
         "title": "Entendemos tu operación actual",
-        "description": "Nos reunimos en Armenia o por videollamada desde cualquier lugar para revisar cómo trabajás hoy y dónde se traban tus tareas diarias. Identificamos qué pasos manuales en hojas de cálculo o correos te consumen tiempo.",
+        "description": "Nos reunimos en persona o por videollamada desde cualquier lugar para revisar cómo trabajás hoy y dónde se traban tus tareas diarias. Identificamos qué pasos manuales en hojas de cálculo o correos te consumen tiempo.",
         "deliverables": [
           "Diagnóstico inicial del flujo de trabajo",
           "Identificación de los cuellos de botella"

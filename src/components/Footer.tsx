@@ -5,7 +5,7 @@ export default function Footer() {
         <div className="ak-footer-grid">
           <div>
             <h3>Arkanis Solutions</h3>
-            <p>Desarrollo de software a la medida e integración de IA para pequeños negocios. Desde Armenia, Quindío, para toda Colombia y el exterior.</p>
+            <p>Desarrollo de software a la medida e integración de IA para pequeños negocios de toda Colombia y el exterior.</p>
           </div>
           <div>
             <h3>Contacto</h3>
@@ -18,9 +18,9 @@ export default function Footer() {
           <div>
             <h3>Zona</h3>
             <p>
-              Base en Armenia, Quindío
+              Toda Colombia
               <br />
-              Toda Colombia y el exterior
+              y el exterior
             </p>
           </div>
         </div>

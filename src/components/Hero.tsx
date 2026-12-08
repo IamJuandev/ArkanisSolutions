@@ -47,7 +47,7 @@ export default function Hero() {
       <section className="ak-cover" aria-labelledby="home-title">
         <div className="ak-cover-grid">
           <div className="ak-cover-copy">
-            <h1 id="home-title">Desarrollo de software a la medida e integración de IA para pequeños negocios en Armenia</h1>
+            <h1 id="home-title">Desarrollo de software a la medida e integración de IA para pequeños negocios en Colombia</h1>
             <p className="ak-bajada">
               Si tu negocio todavía corre entre Excel y WhatsApp, te ayudamos a dar el siguiente paso con IA, sin quedarte atrás
               y sin gastar de más. Empezamos por lo que más tiempo te quita.
@@ -130,9 +130,9 @@ export default function Hero() {
             <p>3 sedes · 68 lugares</p>
           </a>
           <div className="ak-cell">
-            <span className="ak-label">Base</span>
-            <strong>Armenia, Quindío</strong>
-            <p>Toda Colombia y el exterior</p>
+            <span className="ak-label">Alcance</span>
+            <strong>Toda Colombia</strong>
+            <p>Y el exterior</p>
           </div>
           <div className="ak-cell">
             <span className="ak-label">Para</span>
