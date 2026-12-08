@@ -1,0 +1,130 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import PostCta from '../components/PostCta.astro';
+import {
+  BLOG_CANONICAL_URL,
+  estimateReadingMinutes,
+  formatPostDate,
+  getPostPath,
+  getPublishedPosts,
+} from '../lib/posts';
+
+const posts = await getPublishedPosts();
+
+const pageTitle = 'Blog de tecnología y operación para pymes | Arkanis Solutions';
+const pageDescription =
+  'Guías prácticas sobre costos, inventario, software a la medida y automatización para dueños de restaurantes y pequeños negocios en Colombia y el exterior.';
+---
+
+<BlogLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalUrl={BLOG_CANONICAL_URL}
+  ogType="website"
+  isIndex={true}
+>
+  <section class="ak-hero" aria-labelledby="blog-hero-heading">
+    <div class="ak-wrap">
+      <div class="ak-cover">
+        <div class="ak-cover-copy">
+          <h1 id="blog-hero-heading">
+            Guías prácticas para ordenar tu negocio con tecnología
+          </h1>
+          <p class="ak-bajada">
+            Escribimos para dueños de restaurantes, comercios y pequeñas empresas que quieren entender mejor sus números, dejar de depender de planillas frágiles y decidir con datos reales.
+          </p>
+        </div>
+
+        <div class="ak-titleblock">
+          <div class="ak-cell">
+            <span class="ak-label">Publicación</span>
+            <strong>Blog de Arkanis</strong>
+            <p>Sin jerga técnica ni promesas vacías</p>
+          </div>
+          <div class="ak-cell">
+            <span class="ak-label">Enfoque</span>
+            <strong>Operación real</strong>
+            <p>Costos, recetas, procesos y software</p>
+          </div>
+          <a class="ak-cell" href="/blog/rss.xml">
+            <span class="ak-label">Suscripción</span>
+            <strong>Seguí el blog</strong>
+            <p>Recibí los artículos nuevos en tu lector RSS</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ak-section ak-light" aria-labelledby="blog-list-heading">
+    <div class="ak-wrap">
+      <div class="ak-head">
+        <h2 id="blog-list-heading">Artículos publicados</h2>
+        <p>
+          Material directo pensado para aplicar en tu operación diaria, desde Armenia, Quindío, para negocios de toda Colombia y el exterior.
+        </p>
+      </div>
+
+      {
+        posts.length === 0 ? (
+          <div class="post-empty">
+            <p>Todavía no hay artículos publicados. Volvé pronto para leer nuestras primeras guías.</p>
+          </div>
+        ) : (
+          <div class="post-grid">
+            {posts.map((post) => {
+              const postHref = getPostPath(post.id);
+              const readingMinutes = estimateReadingMinutes(post.body);
+
+              return (
+                <article class="post-card">
+                  <div class="post-card-meta">
+                    <dl class="post-card-specs">
+                      <div class="post-card-spec">
+                        <dt>Publicado</dt>
+                        <dd>
+                          <time datetime={post.data.pubDate.toISOString()}>
+                            {formatPostDate(post.data.pubDate)}
+                          </time>
+                        </dd>
+                      </div>
+                      <div class="post-card-spec">
+                        <dt>Lectura</dt>
+                        <dd>{readingMinutes} min</dd>
+                      </div>
+                    </dl>
+
+                    {post.data.tags.length > 0 && (
+                      <ul class="post-tag-list" aria-label="Temas del artículo">
+                        {post.data.tags.map((tag) => (
+                          <li class="post-tag">{tag}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  <div class="post-card-body">
+                    <h3 class="post-card-title">
+                      <a href={postHref}>{post.data.title}</a>
+                    </h3>
+                    <p class="post-card-desc">{post.data.description}</p>
+                    <div class="post-card-actions">
+                      <a class="ak-more" href={postHref}>
+                        <span>Leer artículo completo</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                          <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <PostCta cta="contacto" />
+</BlogLayout>

@@ -1,0 +1,80 @@
+---
+interface Props {
+  cta: 'komio' | 'contacto';
+}
+
+const { cta } = Astro.props;
+
+const whatsappText = encodeURIComponent(
+  'Hola, leí el blog de Arkanis y quiero conocer KOMIO para mi restaurante o café.',
+);
+const komioWhatsappUrl = `https://wa.me/573138751753?text=${whatsappText}`;
+---
+
+<section class="ak-section-compact" aria-labelledby="post-cta-heading">
+  <div class="ak-wrap">
+    {
+      cta === 'komio' ? (
+        <div class="ak-band">
+          <div>
+            <h2 id="post-cta-heading">
+              Llevá el costo real de cada plato y tu operación con KOMIO
+            </h2>
+            <p>
+              KOMIO es nuestro sistema para restaurantes y cafés: organiza inventario por receta con porciones y mermas, registro de compras y control de caja en un solo lugar. Escribinos y te mostramos cómo se adapta a tu cocina.
+            </p>
+          </div>
+          <div class="ak-band-acts">
+            <a
+              class="ak-btn ak-btn-verde"
+              href={komioWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Escribir por WhatsApp sobre KOMIO</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a class="ak-btn ak-btn-azul" href="/productos/sistema-gestion-restaurantes">
+              <span>Conocer KOMIO en detalle</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      ) : (
+        <div class="ak-band">
+          <div>
+            <h2 id="post-cta-heading">
+              ¿Querés ordenar tu operación con software a la medida o automatización?
+            </h2>
+            <p>
+              Si tu negocio ya no da abasto con planillas sueltas y tareas repetitivas en WhatsApp, pedí un diagnóstico sin costo. Revisamos cómo trabajás hoy y te proponemos un camino concreto.
+            </p>
+          </div>
+          <div class="ak-band-acts">
+            <a class="ak-btn ak-btn-verde" href="/contacto">
+              <span>Pedir diagnóstico gratis</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a
+              class="ak-wa"
+              href="https://wa.me/573138751753"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z" />
+              </svg>
+              <span>O escribinos por WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>

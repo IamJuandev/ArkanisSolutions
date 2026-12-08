@@ -1,0 +1,114 @@
+---
+interface Props {
+  isIndex?: boolean;
+}
+
+const { isIndex = false } = Astro.props;
+
+const links = [
+  { href: '/que-hacemos', label: 'Soluciones' },
+  { href: '/proyectos', label: 'Proyectos' },
+  { href: '/como-trabajamos', label: 'Cómo trabajamos' },
+  { href: '/nosotros', label: 'Nosotros' },
+  { href: '/blog', label: 'Blog', isBlog: true },
+];
+---
+
+<header class="ak-nav">
+  <div class="ak-grad-strip" aria-hidden="true"></div>
+  <div class="ak-wrap">
+    <div class="ak-nav-row">
+      <a href="/" class="ak-logo" aria-label="Arkanis Solutions, ir al inicio">
+        <img src="/brand/symbol-color.svg" alt="" width="40" height="40" />
+        <span>
+          <b>ARKANIS</b>
+          <small>SOLUTIONS</small>
+        </span>
+      </a>
+
+      <nav class="ak-nav-desktop" aria-label="Principal">
+        <ul>
+          {
+            links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  aria-current={link.isBlog && isIndex ? 'page' : undefined}
+                  data-active={link.isBlog ? 'true' : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <a class="ak-btn ak-btn-verde" href="/contacto">Diagnóstico gratis</a>
+
+      <button
+        type="button"
+        class="ak-nav-toggle"
+        aria-expanded="false"
+        aria-controls="ak-nav-panel"
+        aria-label="Abrir menú"
+      >
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav id="ak-nav-panel" class="ak-nav-panel" data-open="false" aria-label="Navegación móvil">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            aria-current={link.isBlog && isIndex ? 'page' : undefined}
+            data-active={link.isBlog ? 'true' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+<div class="ak-nav-spacer" aria-hidden="true"></div>
+
+<script is:inline>
+  (() => {
+    const toggle = document.querySelector('.ak-nav-toggle');
+    const panel = document.getElementById('ak-nav-panel');
+    if (!toggle || !panel) return;
+
+    const setOpen = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      panel.setAttribute('data-open', String(open));
+    };
+
+    toggle.addEventListener('click', () => {
+      const next = toggle.getAttribute('aria-expanded') !== 'true';
+      setOpen(next);
+    });
+
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const header = toggle.closest('header');
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !isOpen()) return;
+      const focusInside = panel.contains(document.activeElement) || document.activeElement === toggle;
+      setOpen(false);
+      if (focusInside) toggle.focus();
+    });
+
+    // Close the menu when focus moves out of the header (e.g. the skip link).
+    header?.addEventListener('focusout', (event) => {
+      if (isOpen() && !header.contains(event.relatedTarget)) setOpen(false);
+    });
+  })();
+</script>

@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+/* Arkanis Solutions — Official Brand Tokens (DESIGN.md v1.0) */
+:root {
+  /* Colors */
+  --color-azul-noche: #061a2e;
+  --color-noche-raised: #0a2440;
+  --color-azul-arkanis: #0b5fe0;
+  --color-azul-arkanis-hover: #0a52c4;
+  --color-verde-senal: #17c46e;
+  --color-verde-senal-hover: #1ed47c;
+  --color-verde-ink: #0f7a45;
+  --color-gradient-mid: #0f86d8;
+  --color-gradient-end: #0b47c9;
+  --color-niebla: #f2f7fb;
+  --color-paper: #ffffff;
+  --color-gris-claro: #c8d8e6;
+  --color-gris-medio: #7a93a8;
+  --color-gris-pizarra: #3d5771;
+  --color-hairline: rgba(200, 216, 230, 0.22);
+
+  /* Official 135deg gradient — 3px strip or 2-3px line only */
+  --gradient-official: linear-gradient(
+    135deg,
+    var(--color-verde-senal) 0%,
+    var(--color-gradient-mid) 50%,
+    var(--color-gradient-end) 100%
+  );
+
+  /* Typography */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --text-display-size: clamp(2.1rem, 3.4vw, 3.15rem);
+  --text-display-mobile-size: 1.95rem;
+  --text-headline-size: clamp(1.9rem, 3.4vw, 3rem);
+  --text-title-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  --text-title-sm-size: 1.2rem;
+  --text-lead-size: clamp(1.08rem, 1.4vw, 1.25rem);
+  --text-body-size: 16px;
+  --text-label-size: 12px;
+  --text-label-tracking: 0.14em;
+
+  /* Shapes */
+  --radius-none: 0;
+  --radius-device: 18px;
+  --radius-node: 50%;
+
+  /* Spacing & Layout */
+  --space-gutter: 24px;
+  --space-gutter-mobile: 16px;
+  --space-container: 1200px;
+  --space-section: clamp(72px, 9vw, 120px);
+  --space-head-gap: 48px;
+  --space-cell: 20px 24px;
+  --space-panel: 40px;
+
+  /* Motion */
+  --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
+}

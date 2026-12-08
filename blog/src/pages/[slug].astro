@@ -1,0 +1,160 @@
+---
+import { render } from 'astro:content';
+import BlogLayout from '../layouts/BlogLayout.astro';
+import PostCta from '../components/PostCta.astro';
+import {
+  BLOG_BASE_PATH,
+  SITE_URL,
+  estimateReadingMinutes,
+  formatPostDate,
+  getAbsolutePostUrl,
+  getPublishedPosts,
+  resolveAbsoluteUrl,
+  type BlogPost,
+} from '../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const canonicalUrl = getAbsolutePostUrl(post.id);
+const ogImage = resolveAbsoluteUrl(post.data.image);
+const readingMinutes = estimateReadingMinutes(post.body);
+const pageTitle = `${post.data.title} | Blog Arkanis Solutions`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  url: canonicalUrl,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+  image: ogImage,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  inLanguage: 'es-CO',
+  ...(post.data.tags.length > 0 ? { keywords: post.data.tags.join(', ') } : {}),
+  author: {
+    '@type': 'Organization',
+    name: 'Arkanis Solutions',
+    url: `${SITE_URL}/`,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Arkanis Solutions',
+    url: `${SITE_URL}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}/brand/logo-horizontal-color.svg`,
+    },
+  },
+};
+---
+
+<BlogLayout
+  title={pageTitle}
+  description={post.data.description}
+  canonicalUrl={canonicalUrl}
+  ogType="article"
+  ogImage={ogImage}
+  pubDate={post.data.pubDate}
+  updatedDate={post.data.updatedDate}
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="ak-hero">
+      <div class="ak-wrap">
+        <div class="ak-cover ak-cover-article">
+          <div class="ak-cover-copy">
+            <a class="ak-back-link" href={BLOG_BASE_PATH}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M19 12H5M11 6l-6 6 6 6" />
+              </svg>
+              <span>Volver al blog</span>
+            </a>
+
+            <h1>{post.data.title}</h1>
+            <p class="ak-bajada">{post.data.description}</p>
+          </div>
+
+          <div class="ak-titleblock">
+            <div class="ak-cell">
+              <span class="ak-label">Publicado</span>
+              <strong>
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {formatPostDate(post.data.pubDate)}
+                </time>
+              </strong>
+              {
+                post.data.updatedDate && (
+                  <p>
+                    Actualizado el{' '}
+                    <time datetime={post.data.updatedDate.toISOString()}>
+                      {formatPostDate(post.data.updatedDate)}
+                    </time>
+                  </p>
+                )
+              }
+            </div>
+            <div class="ak-cell">
+              <span class="ak-label">Tiempo de lectura</span>
+              <strong>{readingMinutes} min</strong>
+              <p>Guía práctica</p>
+            </div>
+            <div class="ak-cell">
+              <span class="ak-label">Temas</span>
+              <strong>
+                {post.data.tags.length > 0 ? post.data.tags.join(' · ') : 'Gestión y operación'}
+              </strong>
+              <p>Arkanis Solutions</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="ak-section ak-light">
+      <div class="ak-wrap">
+        <div class="article-sheet">
+          <div class="article-prose">
+            <Content />
+          </div>
+
+          <div class="article-footer-nav">
+            {
+              post.data.tags.length > 0 && (
+                <ul class="article-tags-inline" aria-label="Temas del artículo">
+                  {post.data.tags.map((tag) => (
+                    <li class="post-tag">{tag}</li>
+                  ))}
+                </ul>
+              )
+            }
+            <a class="ak-more" href={BLOG_BASE_PATH}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M19 12H5M11 6l-6 6 6 6" />
+              </svg>
+              <span>Ver todos los artículos</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <PostCta cta={post.data.cta} />
+</BlogLayout>
