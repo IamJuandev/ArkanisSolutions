@@ -17,3 +17,4 @@ server/emails.mjs
 .react-email
 .playwright-mcp/
 .impeccable/review/
+dist-blog

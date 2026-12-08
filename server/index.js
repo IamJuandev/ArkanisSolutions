@@ -1,6 +1,6 @@
 import express from 'express'
 import cors from 'cors'
-import { readFileSync } from 'fs'
+import { existsSync, readFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
 import {
@@ -368,6 +368,25 @@ app.use('/api', (req, res) => {
 if (process.env.NODE_ENV === 'production') {
   const distPath = join(__dirname, '../dist')
   const htmlTemplate = readFileSync(join(distPath, 'index.html'), 'utf8')
+
+  // Static Astro blog (blog/ builds into dist-blog/), served under /blog with
+  // clean URLs: no trailing slash and no .html suffix, like the SPA routes.
+  const blogDistPath = join(__dirname, '../dist-blog')
+  if (existsSync(blogDistPath)) {
+    app.use('/blog', (req, res, next) => {
+      if (req.method !== 'GET' && req.method !== 'HEAD') return next()
+      const requestPath = req.originalUrl.split('?')[0]
+      const cleanPath = requestPath.replace(/\/+$/, '').replace(/\.html$/, '') || '/blog'
+      if (requestPath !== cleanPath) {
+        const queryIndex = req.originalUrl.indexOf('?')
+        const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : ''
+        return res.redirect(308, `${cleanPath}${query}`)
+      }
+      if (req.path === '/') return res.sendFile(join(blogDistPath, 'index.html'))
+      next()
+    })
+    app.use('/blog', express.static(blogDistPath, { index: false, redirect: false, extensions: ['html'] }))
+  }
 
   app.use(express.static(distPath, { index: false }))
   app.get(Object.keys(ROUTE_SEO), (req, res) => {

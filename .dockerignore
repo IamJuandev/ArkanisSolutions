@@ -4,3 +4,5 @@ server/contacts.db
 .git
 .gitignore
 *.md
+dist-blog
+!blog/src/content/**/*.md

@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://arkanis.site/sitemap.xml
+Sitemap: https://arkanis.site/blog/sitemap.xml

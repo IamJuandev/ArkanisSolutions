@@ -22,6 +22,7 @@ RUN npm ci --omit=dev
 # stage because npm run build generates server/emails.mjs from emails/, and
 # that file is not in the repository.
 COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/dist-blog ./dist-blog
 COPY --from=builder /app/server ./server
 
 # The database lives outside the source tree so the volume never shadows the
